@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - 'feature/**'
 
   pull_request:
     branches:
@@ -42,3 +43,25 @@ jobs:
 
       - name: Run automated tests
         run: pytest -v
+
+  trivy-security-scan:
+    name: Scan Python dependencies with Trivy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Run Trivy vulnerability scan
+        uses: aquasecurity/trivy-action@v0.36.0
+
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          scanners: 'vuln'
+          vuln-type: 'library'
+          version: 'v0.76.2'
+          severity: 'UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL'
+          format: 'table'
+          exit-code: '1'
