@@ -1,0 +1,19 @@
+services:
+  sonarqube:
+    image: sonarqube:community
+    ulimits:
+      nofile:
+        soft: 131072
+        hard: 131072
+    ports:
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
+
+
+volumes:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:

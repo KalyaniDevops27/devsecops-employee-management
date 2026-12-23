@@ -20,6 +20,8 @@ certifi==2026.10.23
     #   httpx
 click==8.5.1
     # via uvicorn
+coverage[toml]==7.18.0
+    # via pytest-cov
 fastapi==0.162.4
     # via -r requirements.in
 h11==0.16.0
@@ -43,7 +45,9 @@ opentelemetry-api==1.45.2
 packaging==26.3
     # via pytest
 pluggy==1.7.0
-    # via pytest
+    # via
+    #   pytest
+    #   pytest-cov
 psycopg[binary]==3.3.8
     # via -r requirements.in
 psycopg-binary==3.3.8
@@ -55,6 +59,10 @@ pydantic-core==2.50.4
 pygments==2.21.0
     # via pytest
 pytest==9.2.0
+    # via
+    #   -r requirements.in
+    #   pytest-cov
+pytest-cov==7.1.0
     # via -r requirements.in
 python-dotenv==1.2.4
     # via

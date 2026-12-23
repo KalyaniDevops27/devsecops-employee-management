@@ -23,3 +23,9 @@ htmlcov/
 # OS files
 .DS_Store
 Thumbs.db
+
+# SonarQube
+.scannerwork/
+
+# Coverage reports
+coverage.xml
